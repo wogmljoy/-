@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>렌탈 옷장 | 의상 대여 서비스</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+KR:wght@100..900&display=swap');
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Custom scrollbar for filter menus */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5',
+                        'secondary': '#10b981',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-primary">
+                렌탈 옷장 (Rental Closet)
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-gray-600">
+                <a href="#featured" class="hover:text-primary transition">인기 의상</a>
+                <a href="#filters" class="hover:text-primary transition">카테고리</a>
+                <a href="#contact" class="hover:text-primary transition">문의하기</a>
+            </nav>
+            <button class="md:hidden p-2 rounded-md hover:bg-gray-100 transition" aria-label="Menu">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Banner / Hero Section -->
+        <section class="bg-primary text-white p-8 sm:p-12 rounded-2xl shadow-xl mb-12" id="featured">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-3">찰나의 순간을 위한 완벽한 의상</h2>
+            <p class="text-lg opacity-90 mb-6">웨딩, 우정 스냅부터 특별한 컨셉 촬영까지, 렌탈 옷장에서 찾아보세요.</p>
+            <button class="bg-secondary text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-emerald-600 transition duration-300" onclick="document.getElementById('search-input').focus()">
+                의상 찾기
+            </button>
+        </section>
+        
+        <!-- Search and Filter Section -->
+        <section class="mb-12" id="filters">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">필터 및 검색</h3>
+                
+                <!-- Search Input -->
+                <input type="text" id="search-input" placeholder="키워드로 검색 (예: 빈티지 원피스, 강남 교복)" 
+                       class="w-full p-3 mb-6 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition">
+
+                <!-- Filter Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    
+                    <!-- 지역 필터 -->
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">📍 지역별</label>
+                        <div id="filter-region" class="flex flex-wrap gap-2 custom-scrollbar overflow-x-auto p-1">
+                            <button data-filter-value="all" class="filter-btn active">전체</button>
+                            <button data-filter-value="seoul" class="filter-btn">서울</button>
+                            <button data-filter-value="busan" class="filter-btn">부산</button>
+                            <button data-filter-value="jeju" class="filter-btn">제주</button>
+                            <button data-filter-value="incheon" class="filter-btn">인천</button>
+                        </div>
+                    </div>
+
+                    <!-- 성별 필터 -->
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">🚻 성별</label>
+                        <div id="filter-gender" class="flex flex-wrap gap-2 custom-scrollbar overflow-x-auto p-1">
+                            <button data-filter-value="all" class="filter-btn active">전체</button>
+                            <button data-filter-value="male" class="filter-btn">남성</button>
+                            <button data-filter-value="female" class="filter-btn">여성</button>
+                        </div>
+                    </div>
+
+                    <!-- 컨셉별 필터 -->
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">✨ 컨셉별</label>
+                        <div id="filter-concept" class="flex flex-wrap gap-2 custom-scrollbar overflow-x-auto p-1">
+                            <button data-filter-value="all" class="filter-btn active">전체</button>
+                            <button data-filter-value="couple" class="filter-btn">커플</button>
+                            <button data-filter-value="friendship" class="filter-btn">우정</button>
+                            <button data-filter-value="family" class="filter-btn">가족</button>
+                            <button data-filter-value="wedding" class="filter-btn">웨딩/본식</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 스타일링별 필터 -->
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-2">👚 스타일링별</label>
+                        <div id="filter-style" class="flex flex-wrap gap-2 custom-scrollbar overflow-x-auto p-1">
+                            <button data-filter-value="all" class="filter-btn active">전체</button>
+                            <button data-filter-value="shirt" class="filter-btn">셔츠</button>
+                            <button data-filter-value="school" class="filter-btn">교복</button>
+                            <button data-filter-value="dress" class="filter-btn">원피스</button>
+                            <button data-filter-value="suit" class="filter-btn">정장/수트</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 결과 카운트 -->
+            <p id="result-count" class="text-center text-lg font-medium mt-6 text-gray-700">총 0개의 의상이 검색되었습니다.</p>
+        </section>
+
+        <!-- Product Listing Section -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="product-list">
+            <!-- Product Cards will be inserted here by JavaScript -->
+        </section>
+
+        <!-- No Results Message -->
+        <div id="no-results" class="text-center p-10 bg-white rounded-xl shadow-lg hidden">
+            <svg class="w-16 h-16 mx-auto text-primary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <p class="text-xl font-semibold text-gray-700">검색 결과가 없습니다.</p>
+            <p class="text-gray-500 mt-2">다른 필터나 검색어를 사용해보세요.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-lg font-semibold mb-2">렌탈 옷장</p>
+            <p class="text-sm text-gray-400">문의: contact@rentalcloset.com | 고객센터: 1234-5678</p>
+            <p class="text-xs text-gray-500 mt-4">&copy; 2024 Rental Closet. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- CSS for Filter Buttons (Inline for single file mandate) -->
+    <style>
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px; /* Full rounded corners */
+            background-color: #e5e7eb; /* Gray 200 */
+            color: #4b5563; /* Gray 600 */
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+            white-space: nowrap; /* Prevents button text wrap */
+        }
+        .filter-btn:hover {
+            background-color: #d1d5db; /* Gray 300 */
+        }
+        .filter-btn.active {
+            background-color: #4f46e5; /* Primary color */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3), 0 2px 4px -2px rgba(79, 70, 229, 0.3);
+        }
+    </style>
+
+    <script>
+        // --- 가상 의상 데이터 ---
+        const products = [
+            { id: 1, name: "빈티지 커플 교복 (서울)", price: 45000, region: "seoul", gender: "couple", concept: "friendship", style: "school", keywords: "레트로, 복고, 스냅, 세트" },
+            { id: 2, name: "강남 스타일 세련된 정장", price: 60000, region: "seoul", gender: "male", concept: "family", style: "suit", keywords: "면접, 비즈니스, 포멀, 블랙" },
+            { id: 3, name: "플로럴 레이스 웨딩 원피스", price: 85000, region: "busan", gender: "female", concept: "wedding", style: "dress", keywords: "셀프웨딩, 드레스, 화이트, 스몰웨딩" },
+            { id: 4, name: "제주 감성 리넨 셔츠 (남)", price: 35000, region: "jeju", gender: "male", concept: "couple", style: "shirt", keywords: "커플룩, 리넨, 하늘색, 스냅" },
+            { id: 5, name: "제주 감성 리넨 셔츠 (여)", price: 35000, region: "jeju", gender: "female", concept: "couple", style: "shirt", keywords: "커플룩, 리넨, 화이트, 스냅" },
+            { id: 6, name: "우정 스냅용 컬러풀 셔츠 5벌 세트", price: 150000, region: "incheon", gender: "male", concept: "friendship", style: "shirt", keywords: "단체, 컬러, 단체복, 우정촬영" },
+            { id: 7, name: "고급 실크 블랙 정장", price: 75000, region: "busan", gender: "male", concept: "family", style: "suit", keywords: "턱시도, 포멀, 결혼식, 실크" },
+            { id: 8, name: "발레리나 컨셉 튤 원피스", price: 55000, region: "seoul", gender: "female", concept: "friendship", style: "dress", keywords: "파티룩, 촬영, 핑크, 튤" },
+            { id: 9, name: "프랑스풍 세일러 교복", price: 50000, region: "seoul", gender: "female", concept: "friendship", style: "school", keywords: "세일러복, 교복, 일본, 코스프레" },
+            { id: 10, name: "하와이안 가족 셔츠 4인 세트", price: 120000, region: "jeju", gender: "family", concept: "family", style: "shirt", keywords: "가족여행, 하와이, 휴가, 세트" },
+        ];
+
+        // --- 전역 필터 상태 ---
+        const currentFilters = {
+            region: 'all',
+            gender: 'all',
+            concept: 'all',
+            style: 'all',
+            search: ''
+        };
+
+        // --- DOM 요소 ---
+        const productListEl = document.getElementById('product-list');
+        const searchInput = document.getElementById('search-input');
+        const resultCountEl = document.getElementById('result-count');
+        const noResultsEl = document.getElementById('no-results');
+
+        // --- 함수: 숫자 포맷팅 (가격) ---
+        function formatPrice(price) {
+            return price.toLocaleString('ko-KR') + '원';
+        }
+
+        // --- 함수: 제품 카드 템플릿 생성 ---
+        function createProductCard(product) {
+            // 이미지 URL 생성 (가상 이미지 사용)
+            const imageUrl = `https://placehold.co/400x500/4f46e5/ffffff?text=${encodeURIComponent(product.name.split(' ')[0])}`;
+            
+            // 키워드 태그 생성 (최대 3개)
+            const keywordTags = product.keywords.split(',').slice(0, 3).map(tag => 
+                `<span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-medium px-2 py-1 rounded-full">${tag.trim()}</span>`
+            ).join('');
+
+            return `
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden cursor-pointer">
+                    <div class="h-64 bg-gray-100 overflow-hidden">
+                        <img src="${imageUrl}" alt="${product.name}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x500/9ca3af/ffffff?text=Image';"
+                             class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-bold text-gray-900 leading-snug">${product.name}</h4>
+                        </div>
+                        <div class="text-2xl font-extrabold text-primary mb-3">${formatPrice(product.price)}</div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${keywordTags}
+                        </div>
+                        
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>지역: <span class="font-medium capitalize text-gray-700">${product.region.toUpperCase()}</span></span>
+                            <span>컨셉: <span class="font-medium capitalize text-gray-700">${product.concept}</span></span>
+                        </div>
+                        
+                        <button class="mt-4 w-full bg-secondary text-white py-2 rounded-lg font-semibold hover:bg-emerald-600 transition">
+                            예약하기
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 함수: 필터링 로직 ---
+        function filterProducts() {
+            const searchLower = currentFilters.search.toLowerCase();
+
+            const filtered = products.filter(product => {
+                // 1. 지역 필터
+                if (currentFilters.region !== 'all' && product.region !== currentFilters.region) {
+                    return false;
+                }
+                // 2. 성별 필터 (couple, family는 all/성별 관계없이 통과)
+                if (currentFilters.gender !== 'all') {
+                    if (currentFilters.gender === 'male' && product.gender === 'female') return false;
+                    if (currentFilters.gender === 'female' && product.gender === 'male') return false;
+                    
+                    // 'male' 또는 'female'이 선택되었을 때, 'couple'이나 'family'는 해당 성별을 포함할 수 있으므로 통과
+                    if ((currentFilters.gender === 'male' || currentFilters.gender === 'female') && (product.gender === 'couple' || product.gender === 'family')) return true;
+                }
+                
+                // 3. 컨셉 필터
+                if (currentFilters.concept !== 'all' && product.concept !== currentFilters.concept) {
+                    return false;
+                }
+                // 4. 스타일링 필터
+                if (currentFilters.style !== 'all' && product.style !== currentFilters.style) {
+                    return false;
+                }
+                
+                // 5. 검색 필터 (이름, 키워드 검색)
+                if (searchLower && 
+                    !product.name.toLowerCase().includes(searchLower) &&
+                    !product.keywords.toLowerCase().includes(searchLower)) {
+                    return false;
+                }
+                return true;
+            });
+
+            renderProducts(filtered);
+        }
+
+        // --- 함수: 제품 목록 렌더링 ---
+        function renderProducts(filteredProducts) {
+            productListEl.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                productListEl.classList.add('hidden');
+                noResultsEl.classList.remove('hidden');
+            } else {
+                productListEl.classList.remove('hidden');
+                noResultsEl.classList.add('hidden');
+
+                const html = filteredProducts.map(createProductCard).join('');
+                productListEl.innerHTML = html;
+            }
+
+            resultCountEl.textContent = `총 ${filteredProducts.length}개의 의상이 검색되었습니다.`;
+        }
+
+        // --- 이벤트 리스너 설정 ---
+
+        // 1. 필터 버튼 클릭 리스너
+        function setupFilterListeners() {
+            document.querySelectorAll('[id^="filter-"]').forEach(container => {
+                container.addEventListener('click', (e) => {
+                    const button = e.target.closest('.filter-btn');
+                    if (!button) return;
+
+                    // Active 클래스 토글
+                    container.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // 필터 상태 업데이트
+                    const filterType = container.id.split('-')[1]; // region, gender, concept, style
+                    currentFilters[filterType] = button.dataset.filterValue;
+                    
+                    filterProducts();
+                });
+            });
+        }
+
+        // 2. 검색 입력 필드 리스너
+        function setupSearchListener() {
+            searchInput.addEventListener('input', () => {
+                currentFilters.search = searchInput.value;
+                filterProducts();
+            });
+        }
+
+        // --- 초기화 ---
+        window.onload = function() {
+            setupFilterListeners();
+            setupSearchListener();
+            filterProducts(); // 초기 렌더링
+        }
+    </script>
+</body>
+</html>
